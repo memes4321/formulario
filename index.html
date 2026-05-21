@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+</head>
+<body>
+    <div class="contenedor">
+        <h2>Contactenos</h2>
+
+        <div id="mensajeExito" class="mensaje-exito">
+            Mensaje Enviado Correctamente
+
+        </div>
+        <form action="https://formsubmit.co/nicholasduartealfonso58@gmail.com" method="POST">
+            <label>Nombre</label>
+            <input type="text" name="nombre" required>
+            
+            <label>Correo</label>
+            <input type="email" name="correo" required>
+
+            <label>Mensaje</label>
+            <textarea name="mensaje" rows="5"></textarea>
+            <input type="hidden" name="_subject" value="Nuevo mensaje desde github">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="HTTPS://memes4321.github.io/formulario-contacto/?enviado=true">
+            <button type="submit">Enviar Mensaje</button>
+
+        </form>
+        <script>
+            const parametros = new URLSearchParams(window.location.search);
+            if(parametros.get("enviado")== "true"){
+                document.getElementById("mensajeExito").style.display="block";
+            }
+        </script>
+
+    </div>
+</body>
+</html>
